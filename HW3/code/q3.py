@@ -77,5 +77,3 @@ def plot_main(sigma=0.01, T=10):
 
     c.plot(U); c.set(title="Controls", xlabel="step"); c.legend(["$u_x$", "$u_y$"])
     plt.tight_layout(); plt.show()
-
-plot_main()
