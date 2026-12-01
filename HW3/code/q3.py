@@ -50,30 +50,17 @@ def mpcfree(z_t, T=1):
 
     return u[:2]
 
-def simulate(sigma, T, steps, init, seed=0):
+def simulate_uncon(sigma, T, steps, init, seed=0):
     rng = np.random.default_rng(seed)
     z = init
     Z, U = [z], []
+    iters = []
     for t in range(steps):
         u = mpcfree(z, T)                                   # solve, keep only the first control
         z = M @ z + B @ u + sigma * rng.standard_normal(4)  # true dynamics WITH noise
-        Z.append(z); U.append(u)
-    return np.array(Z), np.array(U) 
 
-def run(sigma, T, steps=200, init=(1, 0, 0, 0.25), seed=0):
-    return simulate(sigma, T, steps, np.array(init, float), seed)
-
-def plot_main(sigma=0.01, T=10):
-    Z, U = run(sigma, T)
-    fig, (a, b, c) = plt.subplots(1, 3, figsize=(14, 4))
-
-    a.plot(Z[:15, 0], Z[:15, 1], "o-")
-    a.plot(0, 0, "r*", ms=12)
-    a.set(title="Path (first 15 steps)", xlabel="x", ylabel="y", xlim=(-1.1, 1.1), ylim=(-1.1, 1.1))
-
-    b.plot(np.linalg.norm(Z[:, :2], axis=1), label="distance")
-    b.plot(np.linalg.norm(Z[:, 2:], axis=1), label="speed")
-    b.set(title="Distance and speed", xlabel="step"); b.legend()
-
-    c.plot(U); c.set(title="Controls", xlabel="step"); c.legend(["$u_x$", "$u_y$"])
-    plt.tight_layout(); plt.show()
+        Z.append(z)
+        U.append(u)
+        iters.append(t)
+        
+    return np.array(Z), np.array(U), np.array(iters)
