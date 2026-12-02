@@ -1,5 +1,5 @@
+from q1 import construct_AC
 import numpy as np
-import matplotlib.pyplot as plt
 
 M = np.kron([[1, 1], [0, 1]], np.eye(2))   # 4x4
 B = np.kron([[0], [1]], np.eye(2))         # 4x2
@@ -21,18 +21,6 @@ def conjugate_gradient(H, b, tol=1e-6):
         p = r + beta * p
         rr = rr_new
     return v
-
-def construct_AC(T=1):
-    I2 = np.eye(2)
-    A = np.zeros((4*T, 2*T))
-    C = np.zeros((4*T, 4))
-    for i in range(1, T+1): 
-        rows = slice(4*(i-1), 4*i)
-        C[rows, :] = np.kron([[1, i], [0, 1]], I2)
-        for j in range(1, i+1):
-            A[rows, slice(2*(j-1), 2*j)] = np.kron([[i-j], [1]], I2)
-
-    return A, C
 
 def mpcfree(z_t, T=1):
     """
