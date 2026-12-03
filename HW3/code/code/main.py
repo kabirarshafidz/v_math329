@@ -26,7 +26,7 @@ def plot_main(simulate, sigma=0.01, T=10):
     c.set(title="Controls", xlabel="step"); c.legend(["$u_x$", "$u_y$"])
     plt.tight_layout()
 
-    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
+    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results")
     os.makedirs(out, exist_ok=True)
     path = os.path.join(out, f"{simulate.__name__}.png")
     fig.savefig(path, dpi=150)
