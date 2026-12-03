@@ -9,7 +9,7 @@ def conjugate_gradient(H, b, tol=1e-6):
     r = b.copy()
     p = r.copy()
     rr = r @ r
-    for _ in range(len(b)):
+    for i in range(len(b)):
         Hp = H @ p
         alpha = rr / (p @ Hp)
         v = v + alpha * p
@@ -20,9 +20,10 @@ def conjugate_gradient(H, b, tol=1e-6):
         beta = rr_new / rr
         p = r + beta * p
         rr = rr_new
-    return v
+    return v, i + 1
 
-def mpcfree(Mat1, Mat2, z_t, T=1):
+
+def mpcfree(Mat1, Mat2, z_t, T=1, tol=1e-6):
     """
     outputs u_t
     """
@@ -34,9 +35,9 @@ def mpcfree(Mat1, Mat2, z_t, T=1):
     b = - A.T @ C @ z_t
 
     # solve for u
-    u = conjugate_gradient(H, b, tol=1e-6)
+    u, iter = conjugate_gradient(H, b, tol=tol)
 
-    return u[:2]
+    return u[:2], iter
 
 def simulate_uncon(sigma, T, steps, init, seed=0):
     rng = np.random.default_rng(seed)
@@ -45,7 +46,7 @@ def simulate_uncon(sigma, T, steps, init, seed=0):
     Z, U = [z], []
     iters = []
     for t in range(steps):
-        u = mpcfree(A, C, z, T)                                   # solve, keep only the first control
+        u, _ = mpcfree(A, C, z, T)                                   # solve, keep only the first control
         z = M @ z + B @ u + sigma * rng.standard_normal(4)  # true dynamics WITH noise
 
         Z.append(z)

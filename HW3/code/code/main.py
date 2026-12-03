@@ -32,7 +32,7 @@ def plot_main(simulate, sigma=0.01, T=10):
     fig.savefig(path, dpi=150)
     
     print("saved", path)
-    plt.show()
+    plt.close()
 
 def main():
     T=10
